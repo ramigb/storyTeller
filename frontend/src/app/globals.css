@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  /* Deep Space / Magic Theme */
+  --background: #0f0c29;
+  --foreground: #ffffff;
+  
+  --primary: #7b2cbf;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #300415;
+  --secondary-foreground: #e0aaff;
+  
+  --accent: #f72585;
+  --accent-foreground: #ffffff;
+  
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #ffffff;
+  
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: linear-gradient(to bottom right, #0f0c29, #302b63, #24243e);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}

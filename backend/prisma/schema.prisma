@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Story {
+  id               String @id @default(uuid())
+  title            String
+  theme            String
+  style_preset     String @default("layout_dynamic")
+  protagonist_name String
+  protagonist_description String?
+  setting          String
+  visual_style     String
+  llm_model        String?
+  image_model      String?
+  page_count       Int?     @default(5)
+  tts_voice        String?  @default("alloy")
+  tts_speed        Float?   @default(1.0)
+  text_length      String?  @default("medium")
+  createdAt        DateTime @default(now())
+  pages            Page[]
+  characters       Character[]
+}
+
+model Character {
+  id          String @id @default(uuid())
+  name        String
+  description String
+  story_id    String
+  story       Story  @relation(fields: [story_id], references: [id])
+}
+
+model Page {
+  id              String  @id @default(uuid())
+  page_number     Int
+  text_content    String
+  image_prompt    String
+  image_url       String?
+  audio_url       String?
+  layout_type     String  @default("text_top")
+  story_id        String?
+  story           Story?  @relation(fields: [story_id], references: [id])
+}
